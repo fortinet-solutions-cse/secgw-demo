@@ -18,8 +18,11 @@
             mode-cfg: 'disable'
             peertype: 'peer'
             peer: 'mno_ca'
-            dhgrp: '31'
-            proposal: 'aes128gcm-prfsha256'
+            dhgrp: '21'
+            addke1: 
+              - 'ml-kem-1024' 
+              - 'none'
+            proposal: 'aes256gcm-prfsha384'
             fgsp-sync: 'enable'
             dpd: 'on-idle'
             dpd-retryinterval: '20'
@@ -39,8 +42,11 @@
           -
             name: "SecGW"
             phase1name: "SecGW"
-            proposal: "aes128gcm"
-            dhgrp: "31"
+            proposal: "aes256gcm"
+            dhgrp: "21"
+            addke1: 
+              - 'ml-kem-1024' 
+              - 'none'
   loop:
     - "{{ secgws.seg1 }}"
     - "{{ secgws.seg2 }}"

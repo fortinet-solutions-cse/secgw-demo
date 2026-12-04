@@ -7,7 +7,7 @@
       - url: "pm/config/device/{{ item.name }}/vdom/{{ secgws.region1_traffic_vdom }}/vpn/certificate/crl"
         data:
           name: 'crl'
-          http-url: "http://10.30.2.6/app/cert/crl/mno_subca.crl"
+          http-url: "http://10.11.2.6/app/cert/crl/mno_subca.crl"
           update-interval: 30
   loop:
     - "{{ secgws.seg1 }}"
