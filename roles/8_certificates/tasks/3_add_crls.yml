@@ -1,0 +1,14 @@
+---
+- name: "Set CRLs in vdom {{ secgws.region1_traffic_vdom }}"
+  fortinet.fortimanager.fmgr_generic:
+    access_token: "{{ ansible_httpapi_access_token }}"
+    method: set
+    params:
+      - url: "pm/config/device/{{ item.0.name }}/vdom/{{ secgws.region1_traffic_vdom }}/vpn/certificate/crl"
+        data:
+          name: "{{ item.1.name }}"
+          http-url: "{{ item.1.url }}"
+          update-interval: "{{ item.1.update_interval }}"
+  loop: "{{ [secgws.seg1, secgws.seg2] | product(crl) | list }}"
+  loop_control:
+    label: "{{ item.0.name }} / {{ item.1.name }}"

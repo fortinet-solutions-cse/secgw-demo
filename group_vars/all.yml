@@ -22,6 +22,14 @@ ip:
   address:
     cmp_server: '10.11.2.6'
 
+crl:
+  - name: 'mno_subca_crl'
+    url: "http://{{ ip.address.cmp_server }}/app/cert/crl/mno_subca.crl"
+    update_interval: 30
+  - name: 'mno_ca_crl'
+    url: 'http://10.11.1.14/crl/mno_ca.crl'
+    update_interval: 30
+    
 bgp:
   asn: 
     routers: '65001'

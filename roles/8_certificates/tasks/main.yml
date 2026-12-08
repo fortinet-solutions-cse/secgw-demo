@@ -2,8 +2,11 @@
 - name: 8.1 Add Certificates
   ansible.builtin.include_tasks: "1_add_certificates.yml"
 
-- name: 8.1 Add Scripts
+- name: 8.2 Add Scripts
   ansible.builtin.include_tasks: "2_add_scripts.yml"
+
+- name: 8.3 Add CRLs
+  ansible.builtin.include_tasks: "3_add_crls.yml"
 
 - name: Install devices
   ansible.builtin.include_role:
